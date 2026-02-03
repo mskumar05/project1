@@ -1,0 +1,90 @@
+# ==========================================
+# MUTATIONS
+# ==========================================
+
+# Add a new email to the waitlist
+mutation AddToWaitlist {
+  addToWaitlist(input: { email: "alice@example.com" }) {
+    id
+    email
+    registeredAt
+  }
+}
+
+# Add another user
+mutation AddAnotherUser {
+  addToWaitlist(input: { email: "bob@example.com" }) {
+    id
+    email
+    registeredAt
+  }
+}
+
+# This should fail - duplicate email
+mutation AddDuplicateEmail {
+  addToWaitlist(input: { email: "alice@example.com" }) {
+    id
+    email
+    registeredAt
+  }
+}
+
+# This should fail - invalid email format
+mutation AddInvalidEmail {
+  addToWaitlist(input: { email: "not-an-email" }) {
+    id
+    email
+    registeredAt
+  }
+}
+
+# ==========================================
+# QUERIES
+# ==========================================
+
+# Check status of a registered email
+query GetRegisteredStatus {
+  getWaitlistStatus(input: { email: "alice@example.com" }) {
+    email
+    isRegistered
+    registeredAt
+    position
+  }
+}
+
+# Check status of an unregistered email
+query GetUnregisteredStatus {
+  getWaitlistStatus(input: { email: "charlie@example.com" }) {
+    email
+    isRegistered
+    registeredAt
+    position
+  }
+}
+
+# Get all waitlist entries
+query GetAllEntries {
+  getAllWaitlistEntries {
+    id
+    email
+    registeredAt
+  }
+}
+
+# Get total count
+query GetCount {
+  getWaitlistCount
+}
+
+# ==========================================
+# COMBINED QUERY (Multiple operations)
+# ==========================================
+
+query GetWaitlistOverview {
+  count: getWaitlistCount
+  entries: getAllWaitlistEntries {
+    id
+    email
+    registeredAt
+  }
+}
